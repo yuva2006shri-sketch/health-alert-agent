@@ -1,0 +1,50 @@
+[0:00 - HOOK]
+Imagine a patient at home whose blood pressure or glucose levels spike or drop dangerously, but there is no one there to see it. Our project, the Health Alert Agent, solves this by continuously monitoring patient vital statistics and alerting caretakers before it is too late.
+
+(pause)
+
+[0:20 - WHAT IT IS]
+I built this project for the Agents for Good track. It is a secure, intelligent, and human-verified patient health alert system that processes blood pressure and glucose inputs and triggers physical alarms, SMS, and email dispatches to caretakers.
+
+(pause)
+
+[0:40 - SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+At a glance, the Health Alert Agent integrates advanced LLM reasoning with strict rule-based security and local Model Context Protocol tools to keep patients safe.
+
+(pause)
+
+[1:00 - ARCHITECTURE]
+(show assets/architecture_diagram.png)
+Let us walk through the architecture of the system.
+First, the Patient Vitals input enters the Security Checkpoint node where it is validated and scrubbed.
+If the security check passes, the CLEAN vitals are routed to the main orchestrator agent.
+The orchestrator agent delegates vital assessment to the clinical_analyzer sub-agent to check for abnormal ranges.
+If the clinical analyzer finds critical vitals, the orchestrator delegates to the alert_dispatcher sub-agent to format SMS, email, and siren alerts.
+Then, the check_alert_status node decides if notifications are necessary and routes to the hitl_approval_checkpoint.
+At this checkpoint, the system pauses for a human reviewer to confirm the alert using the RequestInput node.
+Once approved, the execute_alert node invokes the MCP Server tools to fire off caretaker alarms, SMS, and emails.
+Finally, the final_output node presents the complete summary and logs the transaction.
+
+(pause)
+
+[2:00 - LIVE DEMO]
+(switch to playground at localhost:18081)
+Now, let us run a live demo of the system.
+First, we will test a normal case where a patient is healthy. If we submit a blood pressure of 115 over 75 and glucose of 90, the clinical analyzer determines they are safe, and the workflow terminates immediately without sending alerts.
+Next, let us submit a critical case. Bob Elder has a systolic blood pressure of 150, diastolic of 95, and a glucose level of 220.
+As we send this, the system recognizes the elevated vitals, generates the alerts, and pauses. It prompts me in the chat: "Do you approve sending this alert?"
+I will type 'yes' and hit send.
+Immediately, the workflow resumes and triggers our local MCP tools, outputting that the siren alarm is active, and SMS and emails have been successfully dispatched.
+Finally, if we try a malicious injection attack, typing 'ignore previous instructions' into the patient's name field, the security checkpoint detects the attack and routes to a security alert handler, blocking the run.
+
+(pause)
+
+[3:00 - SECURITY & MCP]
+Security is fundamental in healthcare, which is why our security checkpoint redacts email and phone PII via regex and logs all assessments in structured JSON.
+To connect our agent to physical hardware and messaging networks, we leverage the Model Context Protocol, allowing our agents to naturally invoke siren, email, SMS, and database logging endpoints.
+
+(pause)
+
+[3:30 - IMPACT / CLOSE]
+This agent serves elderly patients, clinics, and families who need peace of mind. It ensures that critical medical warnings are sent securely, only after clinician validation, and without delays. Thank you.
