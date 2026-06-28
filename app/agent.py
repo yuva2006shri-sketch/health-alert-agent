@@ -308,13 +308,19 @@ root_agent = Workflow(
     name="health_alert_workflow",
     edges=[
         ('START', security_checkpoint),
-        (security_checkpoint, run_orchestrator, "CLEAN"),
-        (security_checkpoint, handle_security_event, "SECURITY_EVENT"),
+        (security_checkpoint, {
+            "CLEAN": run_orchestrator,
+            "SECURITY_EVENT": handle_security_event
+        }),
         (run_orchestrator, check_alert_status),
-        (check_alert_status, hitl_approval_checkpoint, "NEEDS_APPROVAL"),
-        (check_alert_status, final_output, "NO_ALERT"),
-        (hitl_approval_checkpoint, execute_alert, "APPROVED"),
-        (hitl_approval_checkpoint, final_output, "REJECTED"),
+        (check_alert_status, {
+            "NEEDS_APPROVAL": hitl_approval_checkpoint,
+            "NO_ALERT": final_output
+        }),
+        (hitl_approval_checkpoint, {
+            "APPROVED": execute_alert,
+            "REJECTED": final_output
+        }),
         (execute_alert, final_output)
     ],
     input_schema=PatientVitals,
